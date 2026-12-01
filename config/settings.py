@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     # Cache TTL in seconds (default 10 minutes)
     cache_ttl: int = 600
 
+    # SSL verification (False for corporate proxy with self-signed certs)
+    verify_ssl: bool = True
+
 
 @lru_cache
 def get_settings() -> Settings:

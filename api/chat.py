@@ -29,7 +29,7 @@ async def chat(
     chat_req = ChatRequest(**body)
     try:
         return await service.chat(user_message=chat_req.message)
-    except (ValidationError, AppError) as e:
+    except (ValidationError, AppError):
         raise
     except LLMError as e:
         logger.error("LLM error: %s", e)
@@ -37,6 +37,6 @@ async def chat(
     except LLMParseError as e:
         logger.error("Parse error: %s", e)
         raise
-    except Exception as e:
+    except Exception:
         logger.exception("Unexpected error in /chat")
         raise

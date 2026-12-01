@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from llm.schemas import ChatRequest, ChatResponse
+from llm.schemas import ChatRequest
 
 
 class BaseLLMProvider(ABC):
