@@ -1,7 +1,7 @@
 """Streamlit интерфейс для генерации списка покупок."""
 
-import streamlit as st
 import httpx
+import streamlit as st
 
 API_URL = "http://localhost:8000/chat"
 

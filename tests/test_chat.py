@@ -1,16 +1,15 @@
 """Тесты для всех сценариев чат-сервиса."""
 
-import pytest
-from unittest.mock import AsyncMock, patch, MagicMock
-
 import asyncio
 
-from services.chat_service import ChatService, FALLBACK_REPLY
-from services.exceptions import ValidationError, LLMError
-from utils.cache import TTLCache
-from llm.base_provider import BaseLLMProvider
-from llm.schemas import ChatRequest as LLMChatRequest, ChatResponse as LLMChatResponse
+import pytest
 
+from llm.base_provider import BaseLLMProvider
+from llm.schemas import ChatRequest as LLMChatRequest
+from llm.schemas import ChatResponse as LLMChatResponse
+from services.chat_service import FALLBACK_REPLY, ChatService
+from services.exceptions import LLMError, ValidationError
+from utils.cache import TTLCache
 
 # ============================================================
 # Мок-провайдер для тестов

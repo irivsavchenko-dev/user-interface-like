@@ -11,9 +11,7 @@ from fastapi.responses import JSONResponse
 
 from api.chat import router as chat_router
 from config.settings import get_settings
-from services.exceptions import AppError, LLMError, ValidationError
-
-
+from services.exceptions import AppError
 
 
 def setup_logging() -> None:

@@ -76,7 +76,7 @@ class GigaChatProvider(BaseLLMProvider):
             self._token_expires_at = time.time() + 1740
             logger.info("[LLM API] Токен получен, expires in 29 min")
             return self._access_token
-        except asyncio.TimeoutError:
+        except TimeoutError:
             raise LLMTimeoutError("Таймаут получения токена GigaChat") from None
         except httpx.HTTPStatusError as e:
             logger.error("Failed to get GigaChat token: %s", e.response.text)
