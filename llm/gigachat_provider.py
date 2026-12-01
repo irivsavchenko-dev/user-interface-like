@@ -32,6 +32,7 @@ class GigaChatProvider(BaseLLMProvider):
         self._scope = settings.gigachat_scope
         self._timeout = settings.chat_timeout_seconds
         self._max_retries = settings.chat_max_retries
+        self._verify_ssl = settings.verify_ssl
         self._client: httpx.AsyncClient | None = None
         self._access_token: str | None = None
         self._token_expires_at: float = 0
@@ -46,7 +47,7 @@ class GigaChatProvider(BaseLLMProvider):
                     connect=10.0, read=self._timeout, write=10.0, pool=10.0
                 ),
                 follow_redirects=True,
-                verify=False,  # corporate proxy may use self-signed certs
+                verify=self._verify_ssl,
             )
         return self._client
 

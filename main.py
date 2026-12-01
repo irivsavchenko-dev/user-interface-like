@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 
 from api.chat import router as chat_router
 from config.settings import get_settings
-from services.exceptions import AppError
+from services.exceptions import AppError, LLMError
 
 
 def setup_logging() -> None:
@@ -67,6 +67,14 @@ app.add_middleware(
 
 @app.exception_handler(AppError)
 async def app_error_handler(request, exc: AppError):  # type: ignore[reportUnknownParameterType]
+    return JSONResponse(
+        status_code=exc.http_status,
+        content={"detail": str(exc), "error_code": exc.error_code},
+    )
+
+
+@app.exception_handler(LLMError)
+async def llm_error_handler(request, exc: LLMError):  # type: ignore[reportUnknownParameterType]
     return JSONResponse(
         status_code=exc.http_status,
         content={"detail": str(exc), "error_code": exc.error_code},
