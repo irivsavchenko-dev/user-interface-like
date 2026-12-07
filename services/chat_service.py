@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import re
 
-from config.settings import Settings, get_settings
+from config.settings import get_settings
 from llm.base_provider import BaseLLMProvider
 from llm.gigachat_provider import GigaChatProvider
 from llm.schemas import ChatRequest, ChatResponse
@@ -123,10 +123,9 @@ class ChatService:
 # ------------------------------------------------------------------
 # Factory
 # ------------------------------------------------------------------
-def get_chat_service(settings: Settings | None = None) -> ChatService:
+def get_chat_service() -> ChatService:
     """Создать экземпляр ChatService."""
-    if settings is None:
-        settings = get_settings()
+    settings = get_settings()
 
     cache = TTLCache(default_ttl=settings.cache_ttl)
     llm = GigaChatProvider(settings)

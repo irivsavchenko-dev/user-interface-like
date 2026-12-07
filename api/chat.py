@@ -35,12 +35,3 @@ async def chat(
     except Exception:
         logger.exception("Unexpected error in /chat")
         raise
-    except LLMError as e:
-        logger.error("LLM error: %s", e)
-        raise
-    except LLMParseError as e:
-        logger.error("Parse error: %s", e)
-        raise
-    except Exception:
-        logger.exception("Unexpected error in /chat")
-        raise
