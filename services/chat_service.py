@@ -7,7 +7,7 @@ import re
 
 from config.settings import Settings, get_settings
 from llm.base_provider import BaseLLMProvider
-from llm.gigachat_provider import GIGACHAT_MODEL, GigaChatProvider
+from llm.gigachat_provider import GigaChatProvider
 from llm.schemas import ChatRequest, ChatResponse
 from services.exceptions import AppError, LLMError, ValidationError
 from services.prompt_builder import build_messages
@@ -69,7 +69,7 @@ class ChatService:
     # Cache key
     # ------------------------------------------------------------------
     @staticmethod
-    def _cache_key(message: str, model: str = "GigaChat", temperature: float = 0.7, system_prompt: str = "") -> str:
+    def _cache_key(message: str, model: str, temperature: float, system_prompt: str) -> str:
         """Сформировать уникальный ключ кеша, учитывающий текст запроса, модель и параметры."""
         normalized = " ".join(message.lower().split())
         prompt_hash = system_prompt[:200]  # учитываем системный промпт
@@ -91,8 +91,8 @@ class ChatService:
         system_prompt = messages[0]["content"] if messages else ""
         cache_key = self._cache_key(
             message,
-            model=GIGACHAT_MODEL,
-            temperature=0.7,
+            model=self._llm.model_name,
+            temperature=self._llm.temperature,
             system_prompt=system_prompt,
         )
         cached = self._cache.get(cache_key)
