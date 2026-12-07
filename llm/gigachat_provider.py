@@ -26,6 +26,10 @@ GIGACHAT_MODEL = "GigaChat"
 class GigaChatProvider(BaseLLMProvider):
     """Провайдер GigaChat с retry-логикой и fallback."""
 
+    model_name = "GigaChat"
+    temperature = 0.7
+    max_tokens = 2000
+
     def __init__(self, settings: Settings):
         self._app_id = settings.gigachat_client_id
         self._token = settings.gigachat_auth_key

@@ -18,6 +18,10 @@ from utils.cache import TTLCache
 class MockLLMProvider(BaseLLMProvider):
     """Мок, который возвращает заданный ответ."""
 
+    model_name = "MockLLM"
+    temperature = 0.7
+    max_tokens = 2000
+
     def __init__(self, return_value: str = "OK", raise_error: bool = False):
         self.return_value = return_value
         self.raise_error = raise_error
