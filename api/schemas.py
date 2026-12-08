@@ -8,7 +8,6 @@ class ChatRequest(BaseModel):
         ...,
         description="Пользовательское сообщение",
         min_length=1,
-        max_length=1000,
         examples=["Привет, как дела?"],
     )
 
@@ -22,6 +21,10 @@ class ChatResponse(BaseModel):
     cached: bool = Field(
         default=False,
         description="Взят ли ответ из кеша",
+    )
+    fallback: bool = Field(
+        default=False,
+        description="Является ли ответ резервным сообщением",
     )
 
 

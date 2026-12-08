@@ -31,3 +31,212 @@
 2026-12-01 17:46:21 [INFO] services.chat_service: [5/6] LLM вернул ответ, длина: 237 символов
 2026-12-01 17:46:21 [INFO] services.chat_service: [6/6] Пост-обработка завершена, ответ готов
 2026-12-01 17:46:21 [INFO] services.chat_service: [6/6] Пост-обработка завершена, ответ готов
+2026-12-08 11:39:21 [INFO] root [-]: Settings loaded: host=0.0.0.0, port=8000, max_message_length=1000
+2026-12-08 11:39:21 [INFO] root [-]: Settings loaded: host=0.0.0.0, port=8000, max_message_length=1000
+2026-12-08 11:39:21 [DEBUG] asyncio [-]: Using proactor: IocpProactor
+2026-12-08 11:39:21 [INFO] root [-]: Components initialized: cache (TTL=600s, max=1000), LLM provider
+2026-12-08 11:40:22 [INFO] services.chat_service [-]: [1/6] Запрос: len=83
+2026-12-08 11:40:22 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=83
+2026-12-08 11:40:22 [INFO] services.chat_service [-]: [3/6] Cache MISS: len=83
+2026-12-08 11:40:22 [DEBUG] services.chat_service [-]: [4/6] Промпт сформирован, вызов LLM...
+2026-12-08 11:40:22 [DEBUG] llm.gigachat_provider [-]: [LLM] Промпт сформирован: 2 messages
+2026-12-08 11:40:22 [INFO] llm.gigachat_provider [-]: [LLM API] Начало вызова GigaChat API
+2026-12-08 11:40:22 [INFO] llm.gigachat_provider [-]: [LLM API] Токен получен, expires in 29 min
+2026-12-08 11:40:22 [DEBUG] llm.gigachat_provider [-]: [LLM API] Токен получен
+2026-12-08 11:40:22 [INFO] llm.gigachat_provider [-]: [LLM API] Запрос к GigaChat, попытка 1/3
+2026-12-08 11:40:23 [INFO] llm.gigachat_provider [-]: [LLM API] Ответ получен, статус: 200
+2026-12-08 11:40:23 [INFO] llm.gigachat_provider [-]: [LLM] Ответ получен за 1.04s, длина: 341 символов
+2026-12-08 11:40:23 [INFO] services.chat_service [-]: [5/6] LLM вернул ответ: len=341
+2026-12-08 11:40:23 [INFO] services.chat_service [-]: [6/6] Пост-обработка завершена, ответ готов: len=341
+2026-12-08 11:40:40 [INFO] services.chat_service [-]: [1/6] Запрос: len=84
+2026-12-08 11:40:40 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=84
+2026-12-08 11:40:40 [INFO] services.chat_service [-]: [3/6] Cache MISS: len=84
+2026-12-08 11:40:40 [DEBUG] services.chat_service [-]: [4/6] Промпт сформирован, вызов LLM...
+2026-12-08 11:40:40 [DEBUG] llm.gigachat_provider [-]: [LLM] Промпт сформирован: 2 messages
+2026-12-08 11:40:40 [INFO] llm.gigachat_provider [-]: [LLM API] Начало вызова GigaChat API
+2026-12-08 11:40:40 [DEBUG] llm.gigachat_provider [-]: [LLM API] Токен получен
+2026-12-08 11:40:40 [INFO] llm.gigachat_provider [-]: [LLM API] Запрос к GigaChat, попытка 1/3
+2026-12-08 11:40:41 [INFO] llm.gigachat_provider [-]: [LLM API] Ответ получен, статус: 200
+2026-12-08 11:40:41 [INFO] llm.gigachat_provider [-]: [LLM] Ответ получен за 1.06s, длина: 443 символов
+2026-12-08 11:40:41 [INFO] services.chat_service [-]: [5/6] LLM вернул ответ: len=443
+2026-12-08 11:40:41 [INFO] services.chat_service [-]: [6/6] Пост-обработка завершена, ответ готов: len=443
+2026-12-08 11:40:51 [INFO] services.chat_service [-]: [1/6] Запрос: len=83
+2026-12-08 11:40:51 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=83
+2026-12-08 11:40:51 [INFO] services.chat_service [-]: [3/6] Cache HIT: len=83
+2026-12-08 11:42:42 [INFO] services.chat_service [-]: [1/6] Запрос: len=83
+2026-12-08 11:42:42 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=83
+2026-12-08 11:42:42 [INFO] services.chat_service [-]: [3/6] Cache HIT: len=83
+2026-12-08 11:42:43 [INFO] services.chat_service [-]: [1/6] Запрос: len=83
+2026-12-08 11:42:43 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=83
+2026-12-08 11:42:43 [INFO] services.chat_service [-]: [3/6] Cache HIT: len=83
+2026-12-08 11:42:47 [INFO] services.chat_service [-]: [1/6] Запрос: len=83
+2026-12-08 11:42:47 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=83
+2026-12-08 11:42:47 [INFO] services.chat_service [-]: [3/6] Cache HIT: len=83
+2026-12-08 11:42:53 [INFO] services.chat_service [-]: [1/6] Запрос: len=84
+2026-12-08 11:42:53 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=84
+2026-12-08 11:42:53 [INFO] services.chat_service [-]: [3/6] Cache HIT: len=84
+2026-12-08 11:43:02 [INFO] services.chat_service [-]: [1/6] Запрос: len=83
+2026-12-08 11:43:02 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=83
+2026-12-08 11:43:02 [INFO] services.chat_service [-]: [3/6] Cache HIT: len=83
+2026-12-08 11:43:12 [INFO] services.chat_service [-]: [1/6] Запрос: len=72
+2026-12-08 11:43:12 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=72
+2026-12-08 11:43:12 [INFO] services.chat_service [-]: [3/6] Cache MISS: len=72
+2026-12-08 11:43:12 [DEBUG] services.chat_service [-]: [4/6] Промпт сформирован, вызов LLM...
+2026-12-08 11:43:12 [DEBUG] llm.gigachat_provider [-]: [LLM] Промпт сформирован: 2 messages
+2026-12-08 11:43:12 [INFO] llm.gigachat_provider [-]: [LLM API] Начало вызова GigaChat API
+2026-12-08 11:43:12 [DEBUG] llm.gigachat_provider [-]: [LLM API] Токен получен
+2026-12-08 11:43:12 [INFO] llm.gigachat_provider [-]: [LLM API] Запрос к GigaChat, попытка 1/3
+2026-12-08 11:43:22 [WARNING] llm.gigachat_provider [-]: Timeout on attempt 1/3
+2026-12-08 11:43:22 [INFO] llm.gigachat_provider [-]: Retrying in 2s...
+2026-12-08 11:43:24 [INFO] llm.gigachat_provider [-]: [LLM API] Запрос к GigaChat, попытка 2/3
+2026-12-08 11:43:34 [WARNING] llm.gigachat_provider [-]: Timeout on attempt 2/3
+2026-12-08 11:43:34 [INFO] llm.gigachat_provider [-]: Retrying in 4s...
+2026-12-08 11:43:38 [INFO] llm.gigachat_provider [-]: [LLM API] Запрос к GigaChat, попытка 3/3
+2026-12-08 11:43:46 [INFO] llm.gigachat_provider [-]: [LLM API] Ответ получен, статус: 200
+2026-12-08 11:43:46 [INFO] llm.gigachat_provider [-]: [LLM] Ответ получен за 33.79s, длина: 267 символов
+2026-12-08 11:43:46 [INFO] services.chat_service [-]: [5/6] LLM вернул ответ: len=267
+2026-12-08 11:43:46 [INFO] services.chat_service [-]: [6/6] Пост-обработка завершена, ответ готов: len=267
+2026-12-08 11:43:56 [INFO] services.chat_service [-]: [1/6] Запрос: len=73
+2026-12-08 11:43:56 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=73
+2026-12-08 11:43:56 [INFO] services.chat_service [-]: [3/6] Cache MISS: len=73
+2026-12-08 11:43:56 [DEBUG] services.chat_service [-]: [4/6] Промпт сформирован, вызов LLM...
+2026-12-08 11:43:56 [DEBUG] llm.gigachat_provider [-]: [LLM] Промпт сформирован: 2 messages
+2026-12-08 11:43:56 [INFO] llm.gigachat_provider [-]: [LLM API] Начало вызова GigaChat API
+2026-12-08 11:43:56 [DEBUG] llm.gigachat_provider [-]: [LLM API] Токен получен
+2026-12-08 11:43:56 [INFO] llm.gigachat_provider [-]: [LLM API] Запрос к GigaChat, попытка 1/3
+2026-12-08 11:43:57 [INFO] llm.gigachat_provider [-]: [LLM API] Ответ получен, статус: 200
+2026-12-08 11:43:57 [INFO] llm.gigachat_provider [-]: [LLM] Ответ получен за 1.21s, длина: 471 символов
+2026-12-08 11:43:57 [INFO] services.chat_service [-]: [5/6] LLM вернул ответ: len=471
+2026-12-08 11:43:57 [INFO] services.chat_service [-]: [6/6] Пост-обработка завершена, ответ готов: len=471
+2026-12-08 11:44:03 [INFO] services.chat_service [-]: [1/6] Запрос: len=72
+2026-12-08 11:44:03 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=72
+2026-12-08 11:44:03 [INFO] services.chat_service [-]: [3/6] Cache HIT: len=72
+2026-12-08 11:56:22 [INFO] root [-]: Cleanup complete: removed 4 expired entries
+2026-12-08 11:56:22 [INFO] root [-]: Application shutdown complete
+2026-12-08 14:41:53 [INFO] root [-]: Settings loaded: host=0.0.0.0, port=8000, max_message_length=1000
+2026-12-08 14:41:53 [INFO] root [-]: Settings loaded: host=0.0.0.0, port=8000, max_message_length=1000
+2026-12-08 14:41:53 [DEBUG] asyncio [-]: Using proactor: IocpProactor
+2026-12-08 14:41:53 [INFO] root [-]: Components initialized: cache (TTL=600s, max=1000), LLM provider
+2026-12-08 14:42:36 [INFO] services.chat_service [-]: [1/6] Запрос: len=79
+2026-12-08 14:42:36 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=79
+2026-12-08 14:42:36 [INFO] services.chat_service [-]: [3/6] Cache MISS: len=79
+2026-12-08 14:42:36 [DEBUG] services.chat_service [-]: [4/6] Промпт сформирован, вызов LLM...
+2026-12-08 14:42:36 [DEBUG] llm.gigachat_provider [-]: [LLM] Промпт сформирован: 2 messages
+2026-12-08 14:42:36 [INFO] llm.gigachat_provider [-]: [LLM API] Начало вызова GigaChat API
+2026-12-08 14:42:37 [INFO] llm.gigachat_provider [-]: [LLM API] Токен получен, expires in 29 min
+2026-12-08 14:42:37 [DEBUG] llm.gigachat_provider [-]: [LLM API] Токен получен
+2026-12-08 14:42:37 [INFO] llm.gigachat_provider [-]: [LLM API] Запрос к GigaChat, попытка 1/3
+2026-12-08 14:42:37 [INFO] llm.gigachat_provider [-]: [LLM API] Ответ получен, статус: 200
+2026-12-08 14:42:37 [INFO] llm.gigachat_provider [-]: [LLM] Ответ получен за 1.23s, длина: 208 символов
+2026-12-08 14:42:37 [INFO] services.chat_service [-]: [5/6] LLM вернул ответ: len=208
+2026-12-08 14:42:37 [INFO] services.chat_service [-]: [6/6] Пост-обработка завершена, ответ готов: len=208
+2026-12-08 14:42:51 [INFO] services.chat_service [-]: [1/6] Запрос: len=80
+2026-12-08 14:42:51 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=80
+2026-12-08 14:42:51 [INFO] services.chat_service [-]: [3/6] Cache MISS: len=80
+2026-12-08 14:42:51 [DEBUG] services.chat_service [-]: [4/6] Промпт сформирован, вызов LLM...
+2026-12-08 14:42:51 [DEBUG] llm.gigachat_provider [-]: [LLM] Промпт сформирован: 2 messages
+2026-12-08 14:42:51 [INFO] llm.gigachat_provider [-]: [LLM API] Начало вызова GigaChat API
+2026-12-08 14:42:51 [DEBUG] llm.gigachat_provider [-]: [LLM API] Токен получен
+2026-12-08 14:42:51 [INFO] llm.gigachat_provider [-]: [LLM API] Запрос к GigaChat, попытка 1/3
+2026-12-08 14:42:52 [INFO] llm.gigachat_provider [-]: [LLM API] Ответ получен, статус: 200
+2026-12-08 14:42:52 [INFO] llm.gigachat_provider [-]: [LLM] Ответ получен за 1.53s, длина: 424 символов
+2026-12-08 14:42:52 [INFO] services.chat_service [-]: [5/6] LLM вернул ответ: len=424
+2026-12-08 14:42:52 [INFO] services.chat_service [-]: [6/6] Пост-обработка завершена, ответ готов: len=424
+2026-12-08 14:43:06 [INFO] services.chat_service [-]: [1/6] Запрос: len=72
+2026-12-08 14:43:06 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=72
+2026-12-08 14:43:06 [INFO] services.chat_service [-]: [3/6] Cache MISS: len=72
+2026-12-08 14:43:06 [DEBUG] services.chat_service [-]: [4/6] Промпт сформирован, вызов LLM...
+2026-12-08 14:43:06 [DEBUG] llm.gigachat_provider [-]: [LLM] Промпт сформирован: 2 messages
+2026-12-08 14:43:06 [INFO] llm.gigachat_provider [-]: [LLM API] Начало вызова GigaChat API
+2026-12-08 14:43:06 [DEBUG] llm.gigachat_provider [-]: [LLM API] Токен получен
+2026-12-08 14:43:06 [INFO] llm.gigachat_provider [-]: [LLM API] Запрос к GigaChat, попытка 1/3
+2026-12-08 14:43:07 [INFO] llm.gigachat_provider [-]: [LLM API] Ответ получен, статус: 200
+2026-12-08 14:43:07 [INFO] llm.gigachat_provider [-]: [LLM] Ответ получен за 1.38s, длина: 602 символов
+2026-12-08 14:43:07 [INFO] services.chat_service [-]: [5/6] LLM вернул ответ: len=602
+2026-12-08 14:43:07 [INFO] services.chat_service [-]: [6/6] Пост-обработка завершена, ответ готов: len=602
+2026-12-08 14:43:14 [INFO] services.chat_service [-]: [1/6] Запрос: len=71
+2026-12-08 14:43:14 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=71
+2026-12-08 14:43:14 [INFO] services.chat_service [-]: [3/6] Cache MISS: len=71
+2026-12-08 14:43:14 [DEBUG] services.chat_service [-]: [4/6] Промпт сформирован, вызов LLM...
+2026-12-08 14:43:14 [DEBUG] llm.gigachat_provider [-]: [LLM] Промпт сформирован: 2 messages
+2026-12-08 14:43:14 [INFO] llm.gigachat_provider [-]: [LLM API] Начало вызова GigaChat API
+2026-12-08 14:43:14 [DEBUG] llm.gigachat_provider [-]: [LLM API] Токен получен
+2026-12-08 14:43:14 [INFO] llm.gigachat_provider [-]: [LLM API] Запрос к GigaChat, попытка 1/3
+2026-12-08 14:43:15 [INFO] llm.gigachat_provider [-]: [LLM API] Ответ получен, статус: 200
+2026-12-08 14:43:15 [INFO] llm.gigachat_provider [-]: [LLM] Ответ получен за 1.10s, длина: 345 символов
+2026-12-08 14:43:15 [INFO] services.chat_service [-]: [5/6] LLM вернул ответ: len=345
+2026-12-08 14:43:15 [INFO] services.chat_service [-]: [6/6] Пост-обработка завершена, ответ готов: len=345
+2026-12-08 14:43:40 [INFO] services.chat_service [-]: [1/6] Запрос: len=82
+2026-12-08 14:43:40 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=82
+2026-12-08 14:43:40 [INFO] services.chat_service [-]: [3/6] Cache MISS: len=82
+2026-12-08 14:43:40 [DEBUG] services.chat_service [-]: [4/6] Промпт сформирован, вызов LLM...
+2026-12-08 14:43:40 [DEBUG] llm.gigachat_provider [-]: [LLM] Промпт сформирован: 2 messages
+2026-12-08 14:43:40 [INFO] llm.gigachat_provider [-]: [LLM API] Начало вызова GigaChat API
+2026-12-08 14:43:40 [DEBUG] llm.gigachat_provider [-]: [LLM API] Токен получен
+2026-12-08 14:43:40 [INFO] llm.gigachat_provider [-]: [LLM API] Запрос к GigaChat, попытка 1/3
+2026-12-08 14:43:40 [INFO] llm.gigachat_provider [-]: [LLM API] Ответ получен, статус: 200
+2026-12-08 14:43:40 [INFO] llm.gigachat_provider [-]: [LLM] Ответ получен за 0.83s, длина: 240 символов
+2026-12-08 14:43:40 [INFO] services.chat_service [-]: [5/6] LLM вернул ответ: len=240
+2026-12-08 14:43:40 [INFO] services.chat_service [-]: [6/6] Пост-обработка завершена, ответ готов: len=240
+2026-12-08 14:44:00 [INFO] services.chat_service [-]: [1/6] Запрос: len=83
+2026-12-08 14:44:00 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=83
+2026-12-08 14:44:00 [INFO] services.chat_service [-]: [3/6] Cache MISS: len=83
+2026-12-08 14:44:00 [DEBUG] services.chat_service [-]: [4/6] Промпт сформирован, вызов LLM...
+2026-12-08 14:44:00 [DEBUG] llm.gigachat_provider [-]: [LLM] Промпт сформирован: 2 messages
+2026-12-08 14:44:00 [INFO] llm.gigachat_provider [-]: [LLM API] Начало вызова GigaChat API
+2026-12-08 14:44:00 [DEBUG] llm.gigachat_provider [-]: [LLM API] Токен получен
+2026-12-08 14:44:00 [INFO] llm.gigachat_provider [-]: [LLM API] Запрос к GigaChat, попытка 1/3
+2026-12-08 14:44:01 [INFO] llm.gigachat_provider [-]: [LLM API] Ответ получен, статус: 200
+2026-12-08 14:44:01 [INFO] llm.gigachat_provider [-]: [LLM] Ответ получен за 1.10s, длина: 494 символов
+2026-12-08 14:44:01 [INFO] services.chat_service [-]: [5/6] LLM вернул ответ: len=494
+2026-12-08 14:44:01 [INFO] services.chat_service [-]: [6/6] Пост-обработка завершена, ответ готов: len=494
+2026-12-08 14:44:11 [INFO] services.chat_service [-]: [1/6] Запрос: len=82
+2026-12-08 14:44:11 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=82
+2026-12-08 14:44:11 [INFO] services.chat_service [-]: [3/6] Cache HIT: len=82
+2026-12-08 14:44:24 [INFO] services.chat_service [-]: [1/6] Запрос: len=83
+2026-12-08 14:44:24 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=83
+2026-12-08 14:44:24 [INFO] services.chat_service [-]: [3/6] Cache HIT: len=83
+2026-12-08 14:44:48 [INFO] services.chat_service [-]: [1/6] Запрос: len=104
+2026-12-08 14:44:48 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=104
+2026-12-08 14:44:48 [INFO] services.chat_service [-]: [3/6] Cache MISS: len=104
+2026-12-08 14:44:48 [DEBUG] services.chat_service [-]: [4/6] Промпт сформирован, вызов LLM...
+2026-12-08 14:44:48 [DEBUG] llm.gigachat_provider [-]: [LLM] Промпт сформирован: 2 messages
+2026-12-08 14:44:48 [INFO] llm.gigachat_provider [-]: [LLM API] Начало вызова GigaChat API
+2026-12-08 14:44:48 [DEBUG] llm.gigachat_provider [-]: [LLM API] Токен получен
+2026-12-08 14:44:48 [INFO] llm.gigachat_provider [-]: [LLM API] Запрос к GigaChat, попытка 1/3
+2026-12-08 14:44:48 [INFO] llm.gigachat_provider [-]: [LLM API] Ответ получен, статус: 200
+2026-12-08 14:44:48 [INFO] llm.gigachat_provider [-]: [LLM] Ответ получен за 0.90s, длина: 293 символов
+2026-12-08 14:44:48 [INFO] services.chat_service [-]: [5/6] LLM вернул ответ: len=293
+2026-12-08 14:44:48 [INFO] services.chat_service [-]: [6/6] Пост-обработка завершена, ответ готов: len=293
+2026-12-08 16:10:06 [INFO] root [-]: Settings loaded: host=0.0.0.0, port=8000, max_message_length=1000
+2026-12-08 16:10:06 [INFO] root [-]: Settings loaded: host=0.0.0.0, port=8000, max_message_length=1000
+2026-12-08 16:10:06 [DEBUG] asyncio [-]: Using proactor: IocpProactor
+2026-12-08 16:10:06 [INFO] root [-]: Components initialized: cache (TTL=600s, max=1000), LLM provider
+2026-12-08 16:10:47 [INFO] services.chat_service [-]: [1/6] Запрос: len=72
+2026-12-08 16:10:47 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=72
+2026-12-08 16:10:47 [INFO] services.chat_service [-]: [3/6] Cache MISS: len=72
+2026-12-08 16:10:47 [DEBUG] services.chat_service [-]: [4/6] Промпт сформирован, вызов LLM...
+2026-12-08 16:10:47 [DEBUG] llm.gigachat_provider [-]: [LLM] Промпт сформирован: 2 messages
+2026-12-08 16:10:47 [INFO] llm.gigachat_provider [-]: [LLM API] Начало вызова GigaChat API
+2026-12-08 16:10:48 [INFO] llm.gigachat_provider [-]: [LLM API] Токен получен, expires in 29 min
+2026-12-08 16:10:48 [DEBUG] llm.gigachat_provider [-]: [LLM API] Токен получен
+2026-12-08 16:10:48 [INFO] llm.gigachat_provider [-]: [LLM API] Запрос к GigaChat, попытка 1/3
+2026-12-08 16:10:48 [INFO] llm.gigachat_provider [-]: [LLM API] Ответ получен, статус: 200
+2026-12-08 16:10:48 [INFO] llm.gigachat_provider [-]: [LLM] Ответ получен за 0.75s, длина: 226 символов
+2026-12-08 16:10:48 [INFO] services.chat_service [-]: [5/6] LLM вернул ответ: len=226
+2026-12-08 16:10:48 [INFO] services.chat_service [-]: [6/6] Пост-обработка завершена, ответ готов: len=226
+2026-12-08 16:11:02 [INFO] services.chat_service [-]: [1/6] Запрос: len=73
+2026-12-08 16:11:02 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=73
+2026-12-08 16:11:02 [INFO] services.chat_service [-]: [3/6] Cache MISS: len=73
+2026-12-08 16:11:02 [DEBUG] services.chat_service [-]: [4/6] Промпт сформирован, вызов LLM...
+2026-12-08 16:11:02 [DEBUG] llm.gigachat_provider [-]: [LLM] Промпт сформирован: 2 messages
+2026-12-08 16:11:02 [INFO] llm.gigachat_provider [-]: [LLM API] Начало вызова GigaChat API
+2026-12-08 16:11:02 [DEBUG] llm.gigachat_provider [-]: [LLM API] Токен получен
+2026-12-08 16:11:02 [INFO] llm.gigachat_provider [-]: [LLM API] Запрос к GigaChat, попытка 1/3
+2026-12-08 16:11:04 [INFO] llm.gigachat_provider [-]: [LLM API] Ответ получен, статус: 200
+2026-12-08 16:11:04 [INFO] llm.gigachat_provider [-]: [LLM] Ответ получен за 1.41s, длина: 638 символов
+2026-12-08 16:11:04 [INFO] services.chat_service [-]: [5/6] LLM вернул ответ: len=638
+2026-12-08 16:11:04 [INFO] services.chat_service [-]: [6/6] Пост-обработка завершена, ответ готов: len=638
+2026-12-08 16:11:10 [INFO] services.chat_service [-]: [1/6] Запрос: len=72
+2026-12-08 16:11:10 [INFO] services.chat_service [-]: [2/6] Валидация пройдена: len=72
+2026-12-08 16:11:10 [INFO] services.chat_service [-]: [3/6] Cache HIT: len=72

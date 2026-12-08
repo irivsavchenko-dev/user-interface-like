@@ -1,31 +1,54 @@
 """FastAPI application — минимальный чат-сервис с GigaChat."""
 
+import contextvars
 import logging
 import logging.handlers
 import sys
+import uuid
+from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from api.chat import router as chat_router
+from app_context import init_components, shutdown_components
 from config.settings import get_settings
 from services.exceptions import AppError, LLMError
 
+# Context var для request ID
+_request_id_var: contextvars.ContextVar[str] = contextvars.ContextVar(
+    "request_id", default=""
+)
+
 
 def setup_logging() -> None:
-    """Настроить логирование: файл + консоль."""
+    """Настроить логирование: файл + консоль. Импотентна — не дублирует обработчики."""
+    root_logger = logging.getLogger()
+
+    # Защита от повторной инициализации
+    if root_logger.handlers:
+        return
+
     log_dir = Path(__file__).parent / "logs"
     log_dir.mkdir(exist_ok=True)
 
-    log_format = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+    log_format = "%(asctime)s [%(levelname)s] %(name)s [%(request_id)s]: %(message)s"
     date_format = "%Y-%m-%d %H:%M:%S"
+
+    class RequestIDFilter(logging.Filter):
+        """Добавляет request_id к каждому сообщению."""
+
+        def filter(self, record: logging.LogRecord) -> bool:
+            record.request_id = _request_id_var.get() or "-"
+            return True
 
     # Консоль — INFO и выше
     console_handler = logging.StreamHandler(sys.stdout)
     console_handler.setLevel(logging.INFO)
     console_handler.setFormatter(logging.Formatter(log_format, datefmt=date_format))
+    console_handler.addFilter(RequestIDFilter())
 
     # Файл — DEBUG и выше, ротация по 5 МБ, 5 файлов
     file_handler = logging.handlers.RotatingFileHandler(
@@ -36,9 +59,8 @@ def setup_logging() -> None:
     )
     file_handler.setLevel(logging.DEBUG)
     file_handler.setFormatter(logging.Formatter(log_format, datefmt=date_format))
+    file_handler.addFilter(RequestIDFilter())
 
-    # Корневой логгер
-    root_logger = logging.getLogger()
     root_logger.setLevel(logging.DEBUG)
     root_logger.addHandler(console_handler)
     root_logger.addHandler(file_handler)
@@ -47,11 +69,39 @@ def setup_logging() -> None:
     logging.getLogger("httpx").setLevel(logging.WARNING)
     logging.getLogger("httpcore").setLevel(logging.WARNING)
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Инициализация и очистка долгоживущих компонентов."""
+    init_components()
+    logging.info("Components initialized: cache (TTL=%ds, max=%d), LLM provider", 600, 1000)
+
+    yield
+
+    await shutdown_components()
+    logging.info("Application shutdown complete")
+
+
 app = FastAPI(
     title="GigaChat Chat API",
     description="Минимальный сервис: пользовательский запрос -> LLM -> ответ",
     version="1.0.0",
+    lifespan=lifespan,
 )
+
+
+# ---- Middleware ----
+
+
+@app.middleware("http")
+async def request_id_middleware(request: Request, call_next):
+    """Добавляет уникальный ID к каждому запросу."""
+    request_id = str(uuid.uuid4())[:8]
+    _request_id_var.set(request_id)
+    response = await call_next(request)
+    response.headers["X-Request-ID"] = request_id
+    return response
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -107,6 +157,9 @@ logging.info(
 
 if __name__ == "__main__":
     import uvicorn
+
+    # Инициализация компонентов перед запуском сервера
+    init_components()
 
     uvicorn.run(
         "main:app",
