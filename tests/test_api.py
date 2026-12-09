@@ -11,7 +11,6 @@ from services.chat_service import ChatService
 from services.exceptions import LLMError, LLMParseError
 from utils.cache import TTLCache
 
-
 # ============================================================
 # Мок-провайдер для интеграционных тестов
 # ============================================================
