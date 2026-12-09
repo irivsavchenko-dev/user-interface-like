@@ -1,17 +1,14 @@
 """Интеграционные тесты HTTP API через FastAPI TestClient."""
 
 import asyncio
-from unittest.mock import AsyncMock, patch
+from unittest.mock import patch
 
 import pytest
 from fastapi.testclient import TestClient
 
-from api.schemas import ChatResponse
-from app_context import _chat_service, _llm, _cache
 from llm.base_provider import BaseLLMProvider
-from llm.gigachat_provider import GigaChatProvider
 from services.chat_service import ChatService
-from services.exceptions import LLMError, LLMParseError, ValidationError
+from services.exceptions import LLMError, LLMParseError
 from utils.cache import TTLCache
 
 
