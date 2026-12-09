@@ -2,20 +2,37 @@
 
 import httpx
 import streamlit as st
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
-API_URL = "http://localhost:8000/chat"
+
+class StreamlitSettings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env", env_file_encoding="utf-8", extra="ignore"
+    )
+
+    streamlit_api_url: str = "http://localhost:8000/chat"
+
+
+@st.cache_resource
+def get_settings() -> StreamlitSettings:
+    return StreamlitSettings()
 
 
 def generate_shopping_list(dish: str, people: int, format_type: str) -> str:
     """Отправить запрос к FastAPI и получить ответ."""
+    settings = get_settings()
     prompt = f"Сгенерируй список покупок для блюда: {dish} на {people} {'человека' if people < 5 or 11 <= people % 10 < 5 else 'человек'}. Формат: {format_type}."
     try:
-        resp = httpx.post(API_URL, json={"message": prompt}, timeout=120)
+        resp = httpx.post(settings.streamlit_api_url, json={"message": prompt}, timeout=120)
         resp.raise_for_status()
         data = resp.json()
         return data["reply"]
     except httpx.HTTPStatusError as e:
-        return f"Ошибка сервера ({e.response.status_code}): {e.response.json().get('detail', 'Неизвестная ошибка')}"
+        try:
+            detail = e.response.json().get("detail", "Неизвестная ошибка")
+        except Exception:
+            detail = e.response.text or "Неизвестная ошибка"
+        return f"Ошибка сервера ({e.response.status_code}): {detail}"
     except httpx.ConnectError:
         return "Не удалось подключиться к серверу. Убедись, что FastAPI запущен (python main.py)."
     except Exception as e:

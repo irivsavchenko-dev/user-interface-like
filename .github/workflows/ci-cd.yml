@@ -41,4 +41,4 @@ jobs:
 
       - name: Run tests
         run: |
-          pytest tests/test_chat.py -v --tb=short
+          pytest -v --tb=short

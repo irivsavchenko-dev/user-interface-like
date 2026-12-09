@@ -2,8 +2,6 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from llm.schemas import ChatRequest
-
 
 class BaseLLMProvider(ABC):
     """Абстрактный провайдер LLM."""
@@ -27,6 +25,6 @@ class BaseLLMProvider(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    async def generate(self, request: ChatRequest) -> str:
-        """Сгенерировать ответ на запрос. Выбрасывает LLMError при ошибке."""
+    async def generate(self, messages: list[dict[str, str]]) -> str:
+        """Сгенерировать ответ на список сообщений. Выбрасывает LLMError при ошибке."""
         raise NotImplementedError

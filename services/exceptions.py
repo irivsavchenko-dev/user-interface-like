@@ -11,7 +11,16 @@ class AppError(Exception):
             self.error_code = error_code
 
 
+class ValidationError(AppError):
+    """Ошибка валидации входных данных."""
+
+    error_code = "VALIDATION_ERROR"
+    http_status = 422
+
+
 class LLMError(AppError):
+    """Ошибка взаимодействия с LLM (сеть, таймаут, серверный сбой)."""
+
     error_code = "LLM_UNAVAILABLE"
     http_status = 502
 
@@ -24,11 +33,7 @@ class LLMRateLimitError(LLMError):
     error_code = "LLM_RATE_LIMIT"
 
 
-class LLMParseError(AppError):
+class LLMParseError(LLMError):
+    """Ошибка разбора ответа LLM."""
+
     error_code = "LLM_PARSE_ERROR"
-    http_status = 502
-
-
-class ValidationError(AppError):
-    error_code = "VALIDATION_ERROR"
-    http_status = 422
