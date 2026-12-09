@@ -116,7 +116,7 @@ streamlit run streamlit_app.py
 ## Тесты
 
 ```cmd
-pytest tests/test_chat.py -v
+pytest -v
 ```
 
 ## Логирование
@@ -192,3 +192,4 @@ HTTP Response
 | `python-dotenv` | .env файлы |
 | `pytest` | Тестирование |
 | `pytest-asyncio` | Async-тесты |
+
