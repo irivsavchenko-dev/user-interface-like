@@ -18,10 +18,21 @@ def get_settings() -> StreamlitSettings:
     return StreamlitSettings()
 
 
+def _decline_people(n: int) -> str:
+    """Вернуть форму слова «человек» для числа n (1–10)."""
+    mod10 = n % 10
+    mod100 = n % 100
+    if mod10 == 1 and mod100 != 11:
+        return "человек"
+    if 2 <= mod10 <= 4 and not 12 <= mod100 <= 14:
+        return "человека"
+    return "человек"
+
+
 def generate_shopping_list(dish: str, people: int, format_type: str) -> str:
     """Отправить запрос к FastAPI и получить ответ."""
     settings = get_settings()
-    prompt = f"Сгенерируй список покупок для блюда: {dish} на {people} {'человека' if people < 5 or 11 <= people % 10 < 5 else 'человек'}. Формат: {format_type}."
+    prompt = f"Сгенерируй список покупок для блюда: {dish} на {people} {_decline_people(people)}. Формат: {format_type}."
     try:
         resp = httpx.post(settings.streamlit_api_url, json={"message": prompt}, timeout=120)
         resp.raise_for_status()
